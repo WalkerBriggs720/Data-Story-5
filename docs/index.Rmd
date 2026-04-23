@@ -1,0 +1,142 @@
+---
+title: "data-story-5-RMARK"
+author: "Walker Briggs"
+date: "2026-04-21"
+output:
+  html_document:
+    df_print: paged
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE }
+library(dplyr)
+library(readr)
+```
+
+## Data-Story-5 RMarkdown File (Exploring Data Collection)
+
+&nbsp;
+
+### Project Idea
+
+For Data Story 5, I built a shiny data entry app that allows the user to input
+specific data variables. For my project, I am focusing on wildlife seen in the
+duration of 1 hour while sitting in Manigault Park, Sewanee. I chose this park
+because it not only is located outside of my dorm room, but is also a place
+of refuge for wildlife of Sewanee. With large trees providing shade, and plenty
+of nutrience provided by the various flowers, Manigault Park is the perfect
+place for wildlife data collection. The goal of this project is to observe
+and collect data regarding 
+
+&nbsp;
+
+### Shiny Data Entry App & Data Collection 
+
+My shiny data entry app has five different data entry options for wildlife. I
+chose to go with the broader name of the animal itself rather than individual
+specie names. For example, instead of having a data entry button for
+(blue jay), I have a button titled (Bird) which includes any time of bird
+seen throughout the duration of time sitting in Manigault Park. Though this
+is not the most accurate and detailed method of data collection, this method
+has allowed me to understand the functions of the self-created app without
+being overly complex. The different data variables include: birds, squirrels,
+flying insects, crawling insects, and dogs. Once I saw one of these types of
+animals, I would click on the corresponding button and then click Save. The
+saved data then goes into a csv where I can view all the data and time
+stamps.
+
+&nbsp;
+
+### Results
+
+The results of the data are attached below. 
+
+- Birds: **15**
+- Squirrel: **10**
+- Dog: **2** 
+- Flying Insects: **11**
+- Crawling Insects: **9**
+
+&nbsp;
+
+```{r, echo = FALSE, message = FALSE}
+
+
+library(dplyr)
+library(ggplot2)
+library(gapminder)
+library(readr)
+
+
+
+animals <- read.csv("app_data.csv", header = FALSE)
+colnames(animals) <- c("time", "type_of_animal")
+
+
+
+## animals %>% head
+
+ggplot(animals, aes(x = `type_of_animal`,
+                    fill = type_of_animal)) +
+  geom_bar() +
+    labs(
+      title = "Animals seen in 1 hour while sitting in Manigault Park",
+      x = "Type of animal",
+      y = "Number of Sightings",
+      color = ""
+    )
+
+
+```
+
+&nbsp;
+
+```{r, echo = FALSE, message = FALSE}
+
+
+library(dplyr)
+library(ggplot2)
+library(gapminder)
+library(readr)
+
+
+
+animals <- read.csv("app_data.csv", header = FALSE)
+colnames(animals) <- c("time", "type_of_animal")
+
+
+
+## animals %>% head
+
+ggplot(animals, aes(x = type_of_animal,
+                    y = time,
+                    color = type_of_animal)) +
+  geom_point() +
+    labs(
+      title = "Times at which the animals were seen",
+      x = "Type of animal",
+      y = "Date and time"
+     
+    )
+
+
+
+```
+
+&nbsp;
+
+### Conclusion
+
+While sitting in Manigault Park for one hour, I saw 15 birds, 10 squirrels,
+2 dogs, 11 flying insects, and 9 crawling insects. Though crawling and flying
+insects are far more populated, I was only able to see the insects that were
+in my vision, not beneath the soil. I saw the most birds out of any other
+animal while sitting for one hour. I expected to not see too many dogs because
+it was early in the morning (8:00 am) and many owners were not walking their
+dogs yet. Though this is true, I still saw 2 dogs.
